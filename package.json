@@ -4,16 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
-    "dev:server": "tsx watch src/server/index.ts",
-    "dev:client": "vite",
-    "build": "tsc -b && vite build && tsc -p tsconfig.server.json",
-    "build:client": "vite build",
-    "build:server": "tsc -p tsconfig.server.json",
+    "dev": "node init && concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "node init && tsx watch src/server/index.ts",
+    "dev:client": "node init && vite",
+    "build": "node init && tsc -b && vite build && tsc -p tsconfig.server.json",
+    "build:client": "node init && vite build",
+    "build:server": "node init && tsc -p tsconfig.server.json",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "start": "node dist-server/server/index.js"
+    "start": "node init && node dist-server/server/index.js"
   },
   "dependencies": {
     "express": "^4.21.2",
