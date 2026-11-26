@@ -4,6 +4,24 @@
 
 It allows node operators to inspect node synchronization, chain height, network status, and peer connectivity over local JSON-RPC.
 
+🌐 **Live Deployment & Public Demo:** [https://z-node-silk.vercel.app](https://z-node-silk.vercel.app)  
+🚀 **Direct Interactive Demo:** [https://z-node-silk.vercel.app/?demo=true](https://z-node-silk.vercel.app/?demo=true)
+
+---
+
+## Public Demo Mode
+
+For reviewers, bounty judges, and operators who do not have a live Zebra node running locally, **z-node** includes an interactive **Public Demo Mode**.
+
+- **Accessible Online:** Available on the hosted website via the "Explore Demo Mode" header button or directly at `?demo=true`.
+- **Clearly Identified Sample Data:** All demo screens, banners, and metric cards display explicit notices confirming simulated sample data. Simulated data is never presented as live node telemetry.
+- **Three Realistic Operational Scenarios:**
+  1. **Synced & Healthy:** Mainnet at height 2,714,832, 100% verification progress, 38 connected peers, 58.4 GB disk footprint, 14 ms loopback latency, and active peer distribution.
+  2. **Syncing / Initial Block Download:** Node catching up at 86.19% verification progress, block height 2,340,110 with 24 peers.
+  3. **Low Peer Count / Inbound Advisory:** Degraded state with 3 connected peers and an active diagnostic advisory regarding closed inbound ports.
+- **Peer Telemetry Inspection:** Detailed peer table illustrating real node attributes including peer address, direction (Inbound/Outbound), client subversion, protocol version, and ping latency.
+- **Clean Navigation:** Switch seamlessly between scenarios or click "Exit Demo" to return to the live connection form.
+
 ---
 
 ## Capabilities & RPC Methods
@@ -23,7 +41,9 @@ All queries are strictly read-only; no wallet, transaction transmission, or stat
 
 ---
 
-## Architecture
+## Architecture & Deployment Model
+
+### Local Operation (Live Node Diagnostics)
 
 ```
 [Browser / Desktop UI] (http://127.0.0.1:5173)
@@ -43,6 +63,21 @@ All queries are strictly read-only; no wallet, transaction transmission, or stat
         ▼
   [Local Zebra Node (zebrad)] (127.0.0.1:8232)
 ```
+
+### Hosted Vercel Deployment (Public Preview & Demo)
+
+```
+[Web Visitor / Bounty Reviewer]
+        │
+        │ HTTPS
+        ▼
+[Vercel CDN Edge] ── serves static SPA build (dist/)
+        │
+        ├── Demo Mode (?demo=true): Full interactive simulated diagnostics
+        └── Live Mode: Informs visitor that live node connections run locally
+```
+
+> **Security by Design:** Zebra full nodes bind their JSON-RPC interfaces to private loopback addresses (`127.0.0.1`) and use local cookie authentication. A hosted web application cannot and should not attempt to connect to arbitrary remote endpoints or expose local cookie tokens. For live node monitoring, operators run z-node locally on the same host as Zebra.
 
 ---
 
